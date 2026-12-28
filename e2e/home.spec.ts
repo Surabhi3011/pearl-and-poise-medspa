@@ -117,3 +117,18 @@ test('the hero and guide still read without JavaScript', async ({ browser, baseU
   await expect(page.locator('h1')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Book a consultation' }).first()).toBeVisible();
 });
+
+test('every area and concern ends in results or a conversation', async ({ page }) => {
+  const guide = await openGuide(page);
+  for (const area of ['Forehead', 'Around the eyes', 'Cheeks', 'Lips', 'Jaw and chin', 'Neck', 'All over skin']) {
+    await guide.getByRole('button', { name: area, exact: true }).click();
+    const questions = guide.getByRole('group', { name: 'What would you like to ask about?' }).getByRole('button');
+    const count = await questions.count();
+    expect(count, area).toBeGreaterThan(1);
+    for (let i = 0; i < count; i++) {
+      await questions.nth(i).click();
+      await expect(guide.getByRole('heading', { level: 3 })).toHaveText(/Often considered for this|This one starts with a conversation/);
+      await expect(guide.getByRole('link', { name: /what the consultation is for/ })).toBeVisible();
+    }
+  }
+});
