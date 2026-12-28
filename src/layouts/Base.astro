@@ -11,6 +11,7 @@ interface Props {
 }
 const { title } = Astro.props;
 const { ribbon } = site;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} (sample site)`;
 ---
 
 <!doctype html>
@@ -27,7 +28,13 @@ const { ribbon } = site;
     <script is:inline>
       if (/[?&]for=/.test(location.search)) document.documentElement.classList.add('swapping');
     </script>
-    <title>{title ? `${title} | ${site.name}` : `${site.name} (sample site)`}</title>
+    <title>{fullTitle}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:image" content={new URL(withBase('/social.png'), Astro.site)} />
+    <meta property="og:image:alt" content="Careful work. Clear answers. Nested pearl arches with a single pearl." />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

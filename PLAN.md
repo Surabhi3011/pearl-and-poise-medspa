@@ -39,10 +39,10 @@ Work top to bottom. Tick a box only when its "done when" is true. Rules are in `
 
 ## Phase 4: Finish
 
-- [ ] **P4.1 Motion pass.** If an animation makes someone wait, shorten or remove it. Check reduced motion.
-- [ ] **P4.2 Words check.** Search for every banned word and claim in `CLAUDE.md`. Reread the guide as someone who feels self-conscious, and fix anything unkind.
-- [ ] **P4.3 Test.** Every area and concern, a full shortlist, filters with no results, closed days, long pitch names, 360 px, keyboard only, axe, Lighthouse targets. Confirm nothing typed appears in storage or network requests.
-- [ ] **P4.4 Launch.** README, screenshots, a social preview image, and a live check in a private window.
+- [x] **P4.1 Motion pass.** If an animation makes someone wait, shorten or remove it. Check reduced motion.
+- [x] **P4.2 Words check.** Search for every banned word and claim in `CLAUDE.md`. Reread the guide as someone who feels self-conscious, and fix anything unkind.
+- [x] **P4.3 Test.** Every area and concern, a full shortlist, filters with no results, closed days, long pitch names, 360 px, keyboard only, axe, Lighthouse targets. Confirm nothing typed appears in storage or network requests.
+- [x] **P4.4 Launch.** README, screenshots, a social preview image, and a live check in a private window.
 
 ## If time is short, cut in this order
 
