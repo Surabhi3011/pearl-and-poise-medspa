@@ -104,23 +104,6 @@
 .sample { padding: 0.75rem 1rem; background: var(--blush); font-size: 0.9375rem; }
 .results > p > a { display: inline-block; padding-block: 0.6rem; }
 
-.add {
-  justify-self: start;
-  min-height: 2.75rem;
-  margin-top: 0.25rem;
-  padding: 0.4rem 1.25rem;
-  border: 1px solid var(--plum);
-  border-radius: 1.5rem;
-  background: none;
-  color: var(--plum);
-  font-weight: 550;
-}
-.add::before { content: '+'; margin-right: 0.5rem; }
-
-.add:not([aria-pressed='true']):hover { background: var(--blush); }
-.add[aria-pressed='true'] { background: var(--plum); color: var(--white); }
-.add[aria-pressed='true']::before { content: '\2713'; }
-
 .shortlist {
   display: flex;
   flex-wrap: wrap;

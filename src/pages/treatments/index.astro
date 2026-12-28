@@ -1,0 +1,26 @@
+---
+import TreatmentFilter from '../../islands/TreatmentFilter';
+import Base from '../../layouts/Base.astro';
+import BookBar from '../../sections/BookBar.astro';
+import { guide } from '../../data/guide';
+import { treatmentPages } from '../../data/home';
+---
+
+<Base title={treatmentPages.title}>
+  <section>
+    <h1>{treatmentPages.title}</h1>
+    <div class="intro">
+      <p>{treatmentPages.intro}</p>
+      <p class="sample">{guide.sample}</p>
+    </div>
+    <TreatmentFilter client:load />
+  </section>
+  <BookBar />
+</Base>
+
+<style>
+  section { padding: 2.5rem var(--gutter) 7rem; }
+  .intro { display: grid; gap: 1.25rem; justify-items: start; margin: 1.5rem 0 3rem; }
+  .sample { padding: 0.75rem 1rem; background: var(--blush); font-size: var(--small); }
+  @media (min-width: 60rem) { section { padding-block: 5rem 9rem; } .intro { margin: 2rem 0 4rem; } }
+</style>

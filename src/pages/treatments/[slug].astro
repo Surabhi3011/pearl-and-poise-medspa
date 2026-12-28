@@ -1,0 +1,114 @@
+---
+import { ShortlistButton } from '../../islands/ShortlistButton';
+import Base from '../../layouts/Base.astro';
+import BookBar from '../../sections/BookBar.astro';
+import { concerns } from '../../data/concerns';
+import { guide } from '../../data/guide';
+import { recovery, treatmentPages as copy } from '../../data/home';
+import { treatments, type Treatment } from '../../data/treatments';
+import { relatedTreatments } from '../../lib/match';
+import { formatMoney } from '../../lib/money';
+import { withBase } from '../../lib/withBase';
+
+export const getStaticPaths = () => treatments.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+
+interface Props {
+  t: Treatment;
+}
+const { t } = Astro.props;
+const asked = concerns.filter((c) => t.concerns.includes(c.id));
+const related = relatedTreatments(treatments, t);
+---
+
+<Base title={t.name}>
+  <article>
+    <div class="top">
+      <div class="words">
+        <a class="back" href={withBase('/treatments/')}>All treatments</a>
+        <h1>{t.name}</h1>
+        <p class="summary">{t.summary}</p>
+        <ShortlistButton treatment={{ slug: t.slug, name: t.name }} client:load />
+      </div>
+      <dl>
+        <div><dt>Visit</dt><dd>{t.visitMinutes[0]}&ndash;{t.visitMinutes[1]} min</dd></div>
+        <div><dt>Recovery</dt><dd>{t.recovery}</dd></div>
+        <div><dt>From</dt><dd>{formatMoney(t.fromPrice)}</dd></div>
+      </dl>
+    </div>
+    {t.review === 'sample' && <p class="sample">{guide.sample}</p>}
+
+    <section aria-labelledby="after">
+      <h2 id="after">{copy.after}</h2>
+      <ol>
+        {t.timeline.map(({ day, title, text }) => (
+          <li><p class="day">Day {day}</p><h3>{title}</h3><p>{text}</p></li>
+        ))}
+      </ol>
+      <p class="care">{recovery.care}</p>
+    </section>
+
+    <div class="pair">
+      <section aria-labelledby="not-for">
+        <h2 id="not-for">{copy.notFor}</h2>
+        <p>{t.notFor}</p>
+        <p><a href={withBase('/consultation/')}>{guide.notSure}</a></p>
+      </section>
+      <section aria-labelledby="asked">
+        <h2 id="asked">{copy.askedAbout}</h2>
+        <ul>{asked.map((c) => <li>{c.label}</li>)}</ul>
+      </section>
+    </div>
+
+    {related.length > 0 && (
+      <section class="related" aria-labelledby="related">
+        <h2 id="related">{copy.related}</h2>
+        <ul>
+          {related.map((r) => (
+            <li><a href={withBase(`/treatments/${r.slug}/`)}>{r.name}</a><span>Recovery: {r.recovery}</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+  <BookBar />
+</Base>
+
+<style>
+  article { display: grid; gap: 4rem; padding: 1rem var(--gutter) 7rem; }
+  article > *, .words > * { min-width: 0; }
+  .top { display: grid; gap: 2.5rem; }
+  .words { display: grid; gap: 1.25rem; justify-items: start; }
+  .back { display: inline-block; padding-block: 0.6rem; }
+  h1 { font-size: clamp(2.6rem, 1.8rem + 3.6vw, 5rem); overflow-wrap: anywhere; }
+  .summary { max-width: 30rem; font-size: 1.1875rem; }
+  h2 { font-size: clamp(1.7rem, 1.45rem + 1.1vw, 2.4rem); }
+
+  dl { display: grid; align-content: end; border-bottom: 1px solid var(--hairline); }
+  dl div { display: flex; justify-content: space-between; align-items: baseline; padding: 0.9rem 0; border-top: 1px solid var(--hairline); }
+  dt { color: var(--muted); }
+  dd { font: 400 1.5rem/1.2 var(--display); }
+  .sample { place-self: start; margin-top: -1.5rem; padding: 0.75rem 1rem; background: var(--blush); font-size: var(--small); }
+
+  ol { display: grid; gap: 1.75rem; margin: 2rem 0; }
+  ol li { display: grid; gap: 0.35rem; align-content: start; padding-left: 1.25rem; border-left: 1px solid var(--plum); }
+  .day { color: var(--plum); font-weight: 600; }
+  .care { color: var(--muted); }
+
+  .pair { display: grid; gap: 3rem; }
+  .pair section { display: grid; gap: 1rem; align-content: start; }
+  .pair li, .related li { padding: 0.8rem 0; border-top: 1px solid var(--hairline); }
+  .pair a, .related a { display: inline-block; padding-block: 0.35rem; }
+  .related ul { margin-top: 1.5rem; }
+  .related li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; }
+  .related a { font: 400 1.35rem/1.2 var(--display); }
+
+  @media (min-width: 60rem) {
+    article { gap: 7rem; padding-block: 2.5rem 9rem; }
+    .top { grid-template-columns: 7fr 4fr; gap: 6rem; }
+    .words { gap: 1.75rem; }
+    .sample { margin-top: -4.5rem; }
+    ol { grid-template-columns: repeat(5, 1fr); gap: 2rem; margin-top: 3rem; }
+    ol li { padding: 1.25rem 0 0; border-left: 0; border-top: 1px solid var(--plum); }
+    .pair { grid-template-columns: 1fr 1fr; gap: 6rem; }
+  }
+</style>

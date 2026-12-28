@@ -6,13 +6,14 @@ import { Face } from '../art/Face';
 import { areas, DRAWING, type AreaId } from '../data/areas';
 import { concerns } from '../data/concerns';
 import { guide } from '../data/guide';
-import { treatments, type Treatment } from '../data/treatments';
+import { treatments } from '../data/treatments';
 import { matchTreatments } from '../lib/match';
 import { formatMoney } from '../lib/money';
-import { MAX_SHORTLIST, shortlistQuery, toggleSlug } from '../lib/shortlist';
+import { MAX_SHORTLIST } from '../lib/shortlist';
 import { withBase } from '../lib/withBase';
 import { shortlist } from '../stores/shortlist';
 import styles from './FaceGuide.module.css';
+import { ShortlistButton } from './ShortlistButton';
 
 gsap.registerPlugin(useGSAP);
 
@@ -42,7 +43,7 @@ export default function FaceGuide() {
   const areaConcerns = area ? concerns.filter((c) => c.areas.includes(area.id)) : [];
   const concern = areaConcerns.find((c) => c.id === concernId);
   const results = area && concern ? matchTreatments(treatments, area.id, concern.id) : [];
-  const consultation = withBase(`/consultation/${shortlistQuery([...chosen])}`);
+  const consultation = withBase('/consultation/');
 
   useGSAP(
     () => {
@@ -88,13 +89,6 @@ export default function FaceGuide() {
     setConcernId(id);
     const count = area ? matchTreatments(treatments, area.id, id).length : 0;
     setMessage(count > 0 ? `${label}: ${count} often considered.` : `${label}: ${guide.noMatchTitle}.`);
-  };
-
-  const toggle = ({ slug, name }: Treatment) => {
-    const next = toggleSlug([...chosen], slug);
-    shortlist.set(next);
-    if (next.length === chosen.length) setMessage(guide.shortlistFull);
-    else setMessage(`${name} ${next.includes(slug) ? 'added' : 'removed'}. ${next.length} on your shortlist.`);
   };
 
   return (
@@ -171,7 +165,7 @@ export default function FaceGuide() {
               <ul>
                 {results.map((t) => (
                   <li key={t.slug} className="reveal">
-                    <h4>{t.name}</h4>
+                    <h4><a href={withBase(`/treatments/${t.slug}/`)}>{t.name}</a></h4>
                     <p>{t.summary}</p>
                     <dl>
                       <div><dt>Visit</dt><dd>{t.visitMinutes[0]}&ndash;{t.visitMinutes[1]} min</dd></div>
@@ -179,15 +173,7 @@ export default function FaceGuide() {
                       <div><dt>From</dt><dd>{formatMoney(t.fromPrice)}</dd></div>
                     </dl>
                     <p className={styles.notFor}>{t.notFor}</p>
-                    <button
-                      type="button"
-                      className={styles.add}
-                      aria-pressed={chosen.includes(t.slug)}
-                      aria-label={`${chosen.includes(t.slug) ? 'On your shortlist' : 'Add to shortlist'}: ${t.name}`}
-                      onClick={() => toggle(t)}
-                    >
-                      {chosen.includes(t.slug) ? 'On your shortlist' : 'Add to shortlist'}
-                    </button>
+                    <ShortlistButton treatment={t} onChange={setMessage} />
                   </li>
                 ))}
               </ul>

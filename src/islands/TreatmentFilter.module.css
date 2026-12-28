@@ -1,0 +1,34 @@
+.filters { display: grid; gap: 1.25rem; padding-bottom: 2rem; }
+.filters label { display: grid; gap: 0.3rem; color: var(--muted); font-size: 0.9375rem; }
+.filters select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--deep);
+  border-radius: 0;
+  background: none;
+  color: var(--deep);
+  font: 400 1.0625rem/1.3 var(--body);
+}
+.none { display: grid; justify-items: start; gap: 1.5rem; padding: 3rem 0; border-top: 1px solid var(--hairline); }
+
+.list li { display: grid; gap: 1rem; padding: 2rem 0; border-top: 1px solid var(--hairline); }
+.list li:last-child { border-bottom: 1px solid var(--hairline); }
+.what { display: grid; gap: 0.5rem; }
+.what h2 { font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.4rem); }
+.what a { text-decoration: none; }
+.what a:hover { text-decoration: underline; }
+.list dl { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+.list dl div { display: flex; gap: 0.45rem; }
+.list dt { color: var(--muted); }
+.list dd { font-weight: 600; }
+
+@media (min-width: 60rem) {
+  .filters { grid-template-columns: repeat(3, 1fr) auto; gap: 2.5rem; align-items: end; padding-bottom: 3rem; }
+  .filters p { padding-bottom: 0.7rem; min-width: 11rem; text-align: right; }
+  .list li { grid-template-columns: 1fr 15rem 13rem; gap: 4rem; align-items: center; }
+  .list li > :last-child { justify-self: end; }
+  .list dl { display: grid; }
+  .list dl div { display: grid; grid-template-columns: 5.5rem 1fr; }
+}
