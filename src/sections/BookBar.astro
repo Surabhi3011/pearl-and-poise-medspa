@@ -3,7 +3,7 @@ import { withBase } from '../lib/withBase';
 ---
 
 <div class="bar" data-bar hidden>
-  <a class="button" href={withBase('/consultation/')} data-consult data-book>Book a consultation</a>
+  <a class="button" href={withBase('/consultation/')} data-book>Book a consultation</a>
 </div>
 
 <script>
@@ -14,9 +14,9 @@ import { withBase } from '../lib/withBase';
   const hero = document.querySelector('[data-hero]');
   const footer = document.querySelector('footer');
 
-  if (bar && book && hero && footer) {
-    // Shown once the hero has gone, and out of the way again at the footer.
-    const inView = new Set<Element>([hero]);
+  if (bar && book && footer) {
+    // Shown once any hero has gone, and out of the way again at the footer.
+    const inView = new Set<Element>(hero ? [hero] : []);
     const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) inView.add(target);
@@ -24,7 +24,7 @@ import { withBase } from '../lib/withBase';
       }
       bar.hidden = inView.size > 0;
     });
-    observer.observe(hero);
+    if (hero) observer.observe(hero);
     observer.observe(footer);
     shortlist.subscribe((slugs) => {
       book.textContent = `Book a consultation${slugs.length > 0 ? ` (${slugs.length} shortlisted)` : ''}`;

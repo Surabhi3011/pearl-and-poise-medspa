@@ -1,0 +1,18 @@
+---
+import CompareSlider from '../islands/CompareSlider';
+import { results } from '../data/home';
+---
+
+<section aria-labelledby="results-title">
+  <div class="words">
+    <h2 id="results-title">{results.title}</h2>
+    <p>{results.text}</p>
+  </div>
+  <CompareSlider client:visible />
+</section>
+
+<style>
+  section { display: grid; gap: 2.5rem; padding: 5rem var(--gutter) 0; background: var(--white); }
+  .words { display: grid; gap: 1rem; align-content: center; max-width: 32rem; }
+  @media (min-width: 60rem) { section { grid-template-columns: 5fr 6fr; gap: 6rem; padding-top: 8rem; } .words { padding-bottom: 8rem; } }
+</style>

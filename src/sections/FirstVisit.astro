@@ -1,0 +1,25 @@
+---
+import { firstVisit } from '../data/home';
+---
+
+<section id="first-visit" aria-labelledby="first-visit-title">
+  <h2 id="first-visit-title">{firstVisit.title}</h2>
+  <ol>
+    {firstVisit.steps.map(({ title, text }, i) => (
+      <li style={`--i:${i}`}><h3>{title}</h3><p>{text}</p></li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  section { padding: 5rem var(--gutter); background: var(--deep); color: var(--mist); }
+  ol { display: grid; gap: 2.25rem; margin-top: 3rem; counter-reset: step; }
+  li { display: grid; gap: 0.5rem; padding-top: 1.25rem; border-top: 1px solid rgb(233 241 239 / 0.35); }
+  p { max-width: 26rem; }
+  @media (min-width: 60rem) {
+    section { padding-block: 8rem 9rem; }
+    /* Each step sits lower than the last, like a tide going out. */
+    ol { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin-top: 2rem; }
+    li { align-content: start; margin-top: calc(var(--i) * 3.5rem); }
+  }
+</style>

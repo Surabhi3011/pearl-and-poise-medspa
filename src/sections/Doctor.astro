@@ -1,0 +1,39 @@
+---
+import { doctor } from '../data/home';
+import { site } from '../data/site';
+---
+
+<section aria-labelledby="doctor-title">
+  <div class="portrait"><p>{doctor.portrait}</p></div>
+  <div class="words">
+    <h2 id="doctor-title" data-clinician>{site.clinician}</h2>
+    {doctor.approach.map((text) => <p class="approach">{text}</p>)}
+    <dl>
+      {doctor.placeholders.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+  </div>
+</section>
+
+<style>
+  section { display: grid; gap: 3rem; padding: 0 var(--gutter) 5rem; }
+  .portrait {
+    display: grid;
+    place-items: end center;
+    width: min(80%, 26rem);
+    aspect-ratio: 4 / 5;
+    padding: 1.5rem;
+    border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+    background: linear-gradient(200deg, var(--blush), var(--white) 45%, var(--aqua));
+    text-align: center;
+  }
+  .words { display: grid; gap: 1.5rem; align-content: center; }
+  .approach { max-width: 36rem; font-size: 1.1875rem; }
+  dl { margin-top: 1rem; border-bottom: 1px dashed var(--muted); }
+  dl div { padding: 0.9rem 0; border-top: 1px dashed var(--muted); }
+  dt { color: var(--muted); font-size: var(--small); }
+  @media (min-width: 60rem) {
+    section { grid-template-columns: 4fr 6fr; gap: 7rem; padding-bottom: 9rem; }
+    .portrait { width: 100%; }
+    dl div { display: grid; grid-template-columns: 14rem 1fr; }
+  }
+</style>

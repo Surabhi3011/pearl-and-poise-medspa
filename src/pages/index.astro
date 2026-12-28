@@ -1,7 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import BookBar from '../sections/BookBar.astro';
+import Doctor from '../sections/Doctor.astro';
+import FirstVisit from '../sections/FirstVisit.astro';
 import Hero from '../sections/Hero.astro';
+import Recovery from '../sections/Recovery.astro';
+import Results from '../sections/Results.astro';
+import Visit from '../sections/Visit.astro';
 import FaceGuide from '../islands/FaceGuide';
 import { guide } from '../data/guide';
 ---
@@ -15,6 +20,11 @@ import { guide } from '../data/guide';
     </div>
     <FaceGuide client:visible />
   </section>
+  <FirstVisit />
+  <Recovery />
+  <Doctor />
+  <Results />
+  <Visit />
   <BookBar />
 </Base>
 

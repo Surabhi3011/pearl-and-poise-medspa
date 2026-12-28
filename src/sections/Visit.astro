@@ -1,0 +1,27 @@
+---
+import { visit } from '../data/home';
+import { site } from '../data/site';
+import { withBase } from '../lib/withBase';
+---
+
+<section id="visit" aria-labelledby="visit-title">
+  <h2 id="visit-title">{visit.title}</h2>
+  <dl>
+    <div><dt>Address</dt><dd>{site.address.join(', ')}</dd></div>
+    <div><dt>Hours</dt><dd>{site.hoursText}</dd></div>
+    {visit.details.map(({ label, text }) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+  </dl>
+  <a class="button" href={withBase('/consultation/')}>Book a consultation</a>
+</section>
+
+<style>
+  section { display: grid; gap: 2.5rem; justify-items: start; padding: 5rem var(--gutter) 6rem; background: var(--blush); }
+  dl { width: 100%; border-bottom: 1px solid var(--hairline); }
+  dl div { padding: 1.1rem 0; border-top: 1px solid var(--hairline); }
+  dt { color: var(--muted); font-size: var(--small); }
+  @media (min-width: 60rem) {
+    section { grid-template-columns: 5fr 7fr; column-gap: 6rem; padding-block: 8rem; }
+    h2 { grid-row: 1 / 3; }
+    dl div { display: grid; grid-template-columns: 9rem 1fr; }
+  }
+</style>
