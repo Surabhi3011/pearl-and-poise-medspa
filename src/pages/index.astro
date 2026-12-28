@@ -1,7 +1,29 @@
 ---
-import '@fontsource/marcellus';
-import { withBase } from '../lib/withBase';
+import Base from '../layouts/Base.astro';
+import BookBar from '../sections/BookBar.astro';
+import Hero from '../sections/Hero.astro';
+import FaceGuide from '../islands/FaceGuide';
+import { guide } from '../data/guide';
 ---
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="robots" content="noindex" /><title>Pearl & Poise Aesthetics (sample site)</title></head>
-<body style="font-family:Marcellus,serif;background:#E9F1EF;color:#12332F;padding:3rem">
-<h1>Pearl & Poise Aesthetics</h1><p>A sample site by Surabhi Gupta. Under construction.</p><p><a href={withBase('/')}>Home</a></p></body></html>
+
+<Base>
+  <Hero />
+  <section class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="intro">
+      <h2 id="guide-title">{guide.title}</h2>
+      <p>{guide.intro}</p>
+    </div>
+    <FaceGuide client:visible />
+  </section>
+  <BookBar />
+</Base>
+
+<style>
+  .guide { padding: 4.5rem var(--gutter) 6rem; background: linear-gradient(#f8fbfa, var(--mist) 60rem); }
+  .intro { display: grid; gap: 1rem; margin-bottom: 3rem; }
+  .intro p { max-width: 34rem; }
+  @media (min-width: 72rem) {
+    .guide { padding-block: 8rem 9rem; }
+    .intro { grid-template-columns: 5fr 4fr; align-items: end; gap: 4rem; margin-bottom: 5rem; }
+  }
+</style>

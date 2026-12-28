@@ -4,25 +4,25 @@ Work top to bottom. Tick a box only when its "done when" is true. Rules are in `
 
 ## Phase 0: Surabhi, before coding
 
-- [ ] Create a public GitHub repo named `pearl-and-poise-medspa`, add these three files, and set Pages to deploy from GitHub Actions.
+- [x] Create a public GitHub repo named `pearl-and-poise-medspa`, add these three files, and set Pages to deploy from GitHub Actions.
 - [ ] Optional: pick two licensed photos with **no faces**: a calm treatment room in daylight, and gloved hands or simple equipment with no brand names. Add the links to `CREDITS.md`. The design works without them.
 
 ## Phase 1: Foundation
 
-- [ ] **P1.1 Scaffold.** Astro, React, GSAP, nanostores, fonts, tests, strict TypeScript 6, `withBase()`, deploy workflow.
+- [x] **P1.1 Scaffold.** Astro, React, GSAP, nanostores, fonts, tests, strict TypeScript 6, `withBase()`, deploy workflow.
   - *Done when:* a styled placeholder page is live on GitHub Pages and its links work.
-- [ ] **P1.2 Design tokens and base layout.** Colours, type scale, pearl surface, arches, hairlines, buttons, header, footer, concept ribbon.
+- [x] **P1.2 Design tokens and base layout.** Colours, type scale, pearl surface, arches, hairlines, buttons, header, footer, concept ribbon.
   - *Done when:* it feels calm and premium with no photos, and all text passes contrast on the pearl surface at its lightest and darkest.
-- [ ] **P1.3 Data and logic.** Areas, concerns, eight treatments and all pure functions.
+- [x] **P1.3 Data and logic.** Areas, concerns, eight treatments and all pure functions.
   - *Done when:* tests prove that every area and concern pair gives a result or a written fallback, and that bad shortlist values are ignored.
 
 ## Phase 2: The big idea
 
-- [ ] **P2.1 Face illustration.** Static first. Try three versions, compare them, and choose the most elegant.
+- [x] **P2.1 Face illustration.** Static first. Try three versions, compare them, and choose the most elegant.
   - *Done when:* it looks like a commissioned drawing, reads clearly at 320 px wide, and is not uncanny.
-- [ ] **P2.2 Face guide.** Areas, concerns, results and shortlist, with the list version for phones.
+- [x] **P2.2 Face guide.** Areas, concerns, results and shortlist, with the list version for phones.
   - *Done when:* a visitor can go from an area to a consultation with a tap or keyboard alone, and focus is never lost.
-- [ ] **P2.3 Hero** with the pearl arch and slow light.
+- [x] **P2.3 Hero** with the pearl arch and slow light.
   - *Done when:* the main heading appears immediately, without waiting for an animation.
 
 **CHECKPOINT:** stop and show Surabhi the hero and face guide on a phone. This is the part that sells. Improve it before moving on.
