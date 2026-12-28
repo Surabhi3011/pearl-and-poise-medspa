@@ -1,44 +1,19 @@
 ---
+import Consultation from '../islands/Consultation';
 import Base from '../layouts/Base.astro';
 import { consultation } from '../data/home';
-import { treatments } from '../data/treatments';
-import { withBase } from '../lib/withBase';
 ---
 
 <Base title={consultation.title}>
-  <section class="page">
+  <div class="page">
     <h1>{consultation.title}</h1>
-    <div class="list">
-      <p data-empty>{consultation.empty}</p>
-      <div data-chosen hidden>
-        <p>{consultation.withList}</p>
-        <ul>{treatments.map((t) => <li data-slug={t.slug} hidden>{t.name}</li>)}</ul>
-      </div>
-      <p><a href={withBase('/#guide')} data-back>{consultation.change}</a></p>
-      <p class="pending">{consultation.pending}</p>
-    </div>
-  </section>
+    <Consultation client:only="react" />
+    <noscript><p>{consultation.noScript}</p></noscript>
+  </div>
 </Base>
 
-<script>
-  import { parseShortlist, shortlistQuery } from '../lib/shortlist';
-
-  const slugs = parseShortlist(location.search);
-  if (slugs.length > 0) {
-    document.querySelector('[data-empty]')?.setAttribute('hidden', '');
-    document.querySelector('[data-chosen]')?.removeAttribute('hidden');
-    for (const slug of slugs) document.querySelector(`[data-slug="${slug}"]`)?.removeAttribute('hidden');
-    const back = document.querySelector<HTMLAnchorElement>('[data-back]');
-    if (back) back.search = shortlistQuery(slugs);
-  }
-</script>
-
 <style>
-  .page { display: grid; gap: 2.5rem; padding: 3rem var(--gutter) 7rem; }
-  .list { display: grid; gap: 1.5rem; max-width: 36rem; }
-  ul { margin-top: 1rem; border-bottom: 1px solid var(--hairline); }
-  li { padding: 1rem 0; border-top: 1px solid var(--hairline); font: 400 var(--h3) / 1.2 var(--display); }
-  a { display: inline-block; padding-block: 0.6rem; }
-  .pending { padding: 1rem 1.25rem; background: var(--blush); }
-  @media (min-width: 60rem) { .page { grid-template-columns: 5fr 6fr; padding-block: 6rem 10rem; } }
+  /* Tall enough that the footer does not jump when the form arrives. */
+  .page { display: grid; align-content: start; gap: 2.5rem; min-height: 100svh; padding: 2.5rem var(--gutter) 6rem; }
+  @media (min-width: 60rem) { .page { gap: 4rem; padding-block: 5rem 9rem; } }
 </style>

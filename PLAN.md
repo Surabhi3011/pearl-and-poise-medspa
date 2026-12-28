@@ -29,12 +29,12 @@ Work top to bottom. Tick a box only when its "done when" is true. Rules are in `
 
 ## Phase 3: Complete the site
 
-- [ ] **P3.1 Recovery timeline.**
-- [ ] **P3.2 First visit, doctor, results placeholder with comparison slider, and visit details.**
-- [ ] **P3.3 Treatments list** with filters that show a result count.
-- [ ] **P3.4 Treatment pages** with time, recovery, sample price, who it may not suit, and related options.
-- [ ] **P3.5 Consultation demo.**
-- [ ] **P3.6 Pitch mode** (`?for=`) and the 404 page.
+- [x] **P3.1 Recovery timeline.**
+- [x] **P3.2 First visit, doctor, results placeholder with comparison slider, and visit details.**
+- [x] **P3.3 Treatments list** with filters that show a result count.
+- [x] **P3.4 Treatment pages** with time, recovery, sample price, who it may not suit, and related options.
+- [x] **P3.5 Consultation demo.**
+- [x] **P3.6 Pitch mode** (`?for=`) and the 404 page.
   - *Done when:* `?for=<script>` shows plain text or falls back, a real name survives moving between pages, and Dr. Vale's name disappears.
 
 ## Phase 4: Finish

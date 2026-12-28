@@ -17,7 +17,7 @@ async function openGuide(page: Page) {
 }
 
 test('every page is labelled as a sample and stays out of search', async ({ page }) => {
-  for (const path of ['./', './consultation/']) {
+  for (const path of ['./', './consultation/', './treatments/', './treatments/light-peel/', './nowhere/']) {
     await page.goto(path);
     await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
     await expect(page.getByText('Sample site by Surabhi Gupta')).toBeInViewport();
@@ -48,9 +48,9 @@ test('keyboard alone goes from an area to a consultation, without losing focus',
   await guide.getByRole('link', { name: 'Take it to a consultation' }).focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/consultation\/\?t=light-peel$/);
-  await expect(page.getByRole('listitem').filter({ visible: true })).toHaveText(['Light chemical peel']);
+  await expect(page.getByRole('main').getByRole('listitem')).toContainText(['Light chemical peel']);
 
-  await page.getByRole('link', { name: 'Go back to the guide' }).click();
+  await page.getByRole('link', { name: 'Explore by area' }).click();
   await expect(page.locator('#guide').getByText('1 on your shortlist')).toBeVisible();
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length)).toBe(0);
 });
@@ -74,7 +74,7 @@ test('a question with no match offers a conversation, never an empty panel', asy
 
 test('a tampered shortlist address shows nothing unexpected', async ({ page }) => {
   await page.goto('./consultation/?t=<script>alert(1)</script>,nope');
-  await expect(page.getByText('You haven\u2019t chosen anything yet')).toBeVisible();
+  await expect(page.getByText('You haven\u2019t chosen any treatments')).toBeVisible();
 });
 
 test('passes axe before and after a choice', async ({ page }) => {
@@ -86,13 +86,21 @@ test('passes axe before and after a choice', async ({ page }) => {
   await page.evaluate(() => scrollTo(0, 0)); // clear of the sticky ribbon, which axe counts as covering a button
   await settled(page);
   expect((await new AxeBuilder({ page }).withTags(tags).analyze()).violations).toEqual([]);
-  await page.goto('./consultation/');
-  expect((await new AxeBuilder({ page }).withTags(tags).analyze()).violations).toEqual([]);
+  for (const path of ['./consultation/', './treatments/', './treatments/microneedling/', './nowhere/']) {
+    await page.goto(path);
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+    expect((await new AxeBuilder({ page }).withTags(tags).analyze()).violations, path).toEqual([]);
+  }
 });
 
 test('no sideways scrolling, and guide buttons are at least 44 px', async ({ page }) => {
   for (const width of [320, 360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 });
+    for (const path of ['./treatments/', './treatments/laser-hair-reduction/', './consultation/', './nowhere/']) {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${path} at ${width}px`).toBeLessThanOrEqual(width);
+    }
     const guide = await openGuide(page);
     await guide.getByRole('button', { name: 'Cheeks', exact: true }).click();
     await guide.getByRole('button', { name: 'Uneven tone' }).click();
