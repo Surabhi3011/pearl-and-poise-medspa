@@ -1,0 +1,18 @@
+---
+import RecoveryTimeline from '../islands/RecoveryTimeline';
+import { recovery } from '../data/home';
+---
+
+<section aria-labelledby="recovery-title">
+  <div class="intro">
+    <h2 id="recovery-title">{recovery.title}</h2>
+    <p>{recovery.intro}</p>
+  </div>
+  <RecoveryTimeline client:visible />
+</section>
+
+<style>
+  section { padding: 5rem var(--gutter); }
+  .intro { display: grid; gap: 1rem; margin-bottom: 3rem; }
+  @media (min-width: 60rem) { section { padding-block: 9rem; } .intro { margin-bottom: 4rem; } }
+</style>

@@ -1,0 +1,75 @@
+.timeline { display: grid; gap: 2.5rem; }
+
+.surface {
+  display: block;
+  width: 100%;
+  height: 13rem;
+  border-radius: 8rem 8rem 0 0;
+  background: linear-gradient(150deg, var(--aqua), var(--white) 50%, var(--blush));
+}
+.wave {
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 1.4;
+  opacity: 0.55;
+  vector-effect: non-scaling-stroke;
+  transition: transform 800ms var(--ease);
+}
+
+.controls { display: grid; gap: 1.75rem; align-content: center; }
+.choose { display: grid; gap: 0.4rem; color: var(--muted); font-size: 0.9375rem; }
+.choose select {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--deep);
+  border-radius: 0;
+  background: none;
+  color: var(--deep);
+  font: 400 1.45rem/1.2 var(--display);
+}
+
+.days { display: grid; gap: 0.25rem; }
+.days label { color: var(--muted); font-size: 0.9375rem; }
+.days input {
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  /* The track runs between the first and last thumb centres. */
+  background: linear-gradient(var(--deep), var(--deep)) center / calc(100% - 2.75rem) 1px no-repeat;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.days input::-webkit-slider-thumb {
+  appearance: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0.75rem solid transparent;
+  border-radius: 50%;
+  background: var(--plum) padding-box;
+}
+.days input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0.75rem solid transparent;
+  border-radius: 50%;
+  background: var(--plum) padding-box;
+}
+.ticks { display: flex; justify-content: space-between; }
+.ticks span { width: 2.75rem; text-align: center; }
+.ticks [data-now='true'] { font-weight: 700; color: var(--plum); }
+
+.stop { display: grid; gap: 0.5rem; align-content: start; min-height: 8rem; }
+.stop h3 { font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2.1rem); }
+.care { color: var(--muted); }
+.sample { padding: 0.75rem 1rem; background: var(--blush); font-size: 0.9375rem; }
+.controls a { display: inline-block; padding-block: 0.6rem; }
+
+@media (min-width: 60rem) {
+  .timeline { grid-template-columns: 6fr 5fr; gap: 6rem; }
+  .surface { height: 100%; min-height: 34rem; border-radius: 20rem 20rem 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .wave { transition: none; } }
