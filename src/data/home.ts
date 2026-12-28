@@ -61,7 +61,7 @@ export const treatmentPages = {
   maxPrices: [150, 300],
   none: 'Nothing fits all three. Try removing one, or ask at a consultation.',
   clear: 'Clear filters',
-  askedAbout: 'People ask about it for',
+  askedAbout: 'What people ask about',
   after: 'The two weeks after',
   notFor: 'When to consider something else',
   related: 'Also considered for similar questions',

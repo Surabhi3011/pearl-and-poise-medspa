@@ -65,7 +65,7 @@ export default function FaceGuide() {
   useGSAP(
     () => {
       if (!concernId || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      gsap.from('.reveal', { opacity: 0, y: 14, duration: 0.6, stagger: 0.07, ease: SHELL_EASE, clearProps: 'all' });
+      gsap.from('.reveal', { opacity: 0, y: 10, duration: 0.5, stagger: 0.05, ease: SHELL_EASE, clearProps: 'all' });
     },
     { dependencies: [areaId, concernId], scope: root, revertOnUpdate: true },
   );
