@@ -2,13 +2,15 @@ import { describe, expect, test } from 'vitest';
 import { areas } from '../src/data/areas';
 import { concerns } from '../src/data/concerns';
 import { guide } from '../src/data/guide';
+import * as pages from '../src/data/home';
 import { site } from '../src/data/site';
 import { treatments } from '../src/data/treatments';
-import { availableDays } from '../src/lib/dates';
+import { availableDays, formatDay, localToday } from '../src/lib/dates';
 import { filterTreatments } from '../src/lib/filter';
-import { matchTreatments } from '../src/lib/match';
+import { matchTreatments, relatedTreatments } from '../src/lib/match';
 import { formatMoney } from '../src/lib/money';
-import { parseShortlist, shortlistQuery, toggleSlug } from '../src/lib/shortlist';
+import { carriedSearch, parsePitchName } from '../src/lib/pitch';
+import { parseShortlist, toggleSlug } from '../src/lib/shortlist';
 
 const slugs = (list: { slug: string }[]) => list.map((t) => t.slug);
 
@@ -47,8 +49,8 @@ describe('matchTreatments', () => {
 });
 
 test('no banned claim or unkind word appears in the data', () => {
-  const banned = /you need|\bbest\b|\btreats\b|guarantee|painless|risk-free|permanent|fda|flaw|imperfection|\bproblem|glow up|anti-age?ing|miracle|turn back time|elevate|indulge/i;
-  expect(JSON.stringify([areas, concerns, guide, treatments, site])).not.toMatch(banned);
+  const banned = /you need|\bbest\b|\btreats\b|guarantee|painless|risk-free|permanent|fda|flaw|imperfection|\bproblem|glow up|anti-age?ing|miracle|turn back time|elevate|indulge/gi;
+  expect(JSON.stringify([areas, concerns, guide, pages, treatments, site]).match(banned)).toBeNull();
 });
 
 test('filterTreatments combines filters, and no filter returns everything', () => {
@@ -71,8 +73,7 @@ describe('shortlist', () => {
     expect(toggleSlug([], 'light-peel')).toEqual(['light-peel']);
     expect(toggleSlug(['light-peel'], 'light-peel')).toEqual([]);
     expect(toggleSlug(five, 'skincare-plan')).toEqual(five);
-    expect(parseShortlist(shortlistQuery(five))).toEqual(five);
-    expect(shortlistQuery([])).toBe('');
+    expect(parseShortlist(carriedSearch(five, null))).toEqual(five);
   });
 });
 
@@ -95,4 +96,40 @@ describe('availableDays', () => {
 test('formatMoney', () => {
   expect(formatMoney(90)).toBe('$90');
   expect(formatMoney(1200)).toBe('$1,200');
+});
+
+test('relatedTreatments share a concern and never include the treatment itself', () => {
+  for (const t of treatments) {
+    const related = relatedTreatments(treatments, t);
+    expect(related.length).toBeLessThanOrEqual(3);
+    expect(slugs(related)).not.toContain(t.slug);
+    for (const r of related) expect(r.concerns.some((c) => t.concerns.includes(c))).toBe(true);
+  }
+});
+
+test('dates are the visitor\u2019s own day, written out in full', () => {
+  expect(localToday(new Date(2027, 0, 5, 23, 59))).toBe('2027-01-05');
+  expect(formatDay('2026-12-29')).toBe('Tuesday, December 29');
+});
+
+describe('pitch name', () => {
+  test('accepts real practice names', () => {
+    expect(parsePitchName('?for=Blue+Door+Clinic')).toBe('Blue Door Clinic');
+    expect(parsePitchName('?for=Dr.%20O%E2%80%99Neil%20%26%20Co-Op')).toBe("Dr. O'Neil & Co-Op");
+    expect(parsePitchName('?for=Est%C3%A9tica%2021')).toBe('Est\u00e9tica 21');
+  });
+
+  test('falls back on anything else', () => {
+    for (const bad of ['', '?for=', '?for=+++', '?for=%26.-', '?for=<script>alert(1)</script>', `?for=${'a'.repeat(41)}`, '?for=a%0Ab', '?for=x"y']) {
+      expect(parsePitchName(bad), bad).toBeNull();
+    }
+    expect(parsePitchName(`?for=${'a'.repeat(40)}`)).toHaveLength(40);
+  });
+
+  test('survives a round trip beside a shortlist', () => {
+    const search = carriedSearch(['light-peel', 'microneedling'], "Dr. O'Neil & Co");
+    expect(parsePitchName(search)).toBe("Dr. O'Neil & Co");
+    expect(parseShortlist(search)).toEqual(['light-peel', 'microneedling']);
+    expect(carriedSearch([], null)).toBe('');
+  });
 });

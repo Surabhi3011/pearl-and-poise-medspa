@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { notFound } from '../data/home';
+import { withBase } from '../lib/withBase';
+---
+
+<Base title={notFound.title}>
+  <section>
+    <h1>{notFound.title}</h1>
+    <p>{notFound.text}</p>
+    <ul>
+      <li><a href={withBase('/treatments/')}>Treatments</a></li>
+      <li><a href={withBase('/consultation/')}>Book a consultation</a></li>
+      <li><a href={withBase('/')}>Home</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  section { display: grid; gap: 1.5rem; padding: 4rem var(--gutter) 8rem; }
+  li { border-top: 1px solid var(--hairline); }
+  li:last-child { border-bottom: 1px solid var(--hairline); }
+  li a { display: block; padding: 1rem 0; font: 400 var(--h3) / 1.2 var(--display); }
+</style>

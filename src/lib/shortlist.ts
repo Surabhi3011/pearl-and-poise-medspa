@@ -9,10 +9,6 @@ export function parseShortlist(search: string): string[] {
   return [...new Set(known)].slice(0, MAX_SHORTLIST);
 }
 
-export function shortlistQuery(slugs: string[]): string {
-  return slugs.length > 0 ? `?t=${slugs.join(',')}` : '';
-}
-
 /** Adds or removes a treatment. Adding to a full shortlist changes nothing. */
 export function toggleSlug(slugs: string[], slug: string): string[] {
   if (slugs.includes(slug)) return slugs.filter((s) => s !== slug);

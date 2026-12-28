@@ -23,20 +23,25 @@ const { ribbon } = site;
     <meta name="theme-color" content="#12332F" />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <link rel="preload" href={marcellus} as="font" type="font/woff2" crossorigin />
+    {/* In pitch mode, hide the sample name until carry.ts has replaced it. The ribbon always stays. */}
+    <script is:inline>
+      if (/[?&]for=/.test(location.search)) document.documentElement.classList.add('swapping');
+    </script>
     <title>{title ? `${title} | ${site.name}` : `${site.name} (sample site)`}</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <a class="ribbon" href={`mailto:${ribbon.email}`}>
-      <span>{ribbon.text}</span>
-      <span class="ask">{ribbon.ask}</span>
+      <span data-ribbon>{ribbon.text}</span>
+      <span class="ask" data-ask>{ribbon.ask}</span>
     </a>
 
     <header>
-      <a class="name" href={withBase('/')}>{site.name}</a>
+      <a class="name" href={withBase('/')} data-brand>{site.name}</a>
       <nav aria-label="Main">
-        <a class="explore" href={withBase('/#guide')}>Explore by area</a>
-        <a href={withBase('/consultation/')} data-consult>Book a consultation</a>
+        <a href={withBase('/treatments/')}>Treatments</a>
+        <a class="wide" href={withBase('/#first-visit')}>Your first visit</a>
+        <a href={withBase('/consultation/')}>Book a consultation</a>
       </nav>
     </header>
 
@@ -46,19 +51,17 @@ const { ribbon } = site;
       <svg class="shell" viewBox="0 0 400 200" aria-hidden="true" fill="none" stroke="currentColor">
         {[196, 166, 138, 112, 88, 66, 46, 28].map((r, i) => <circle cx={200 + i * 9} cy="200" r={r} />)}
       </svg>
-      <p class="footer-name">{site.name}</p>
+      <p class="footer-name" data-brand>{site.name}</p>
       <address>
         {site.address.map((line) => <span>{line}</span>)}
         <span>{site.hoursText}</span>
       </address>
       <p class="contact"><span>{site.phone}</span><span>{site.email}</span></p>
-      <p class="fine">
-        This practice is fictional. The site gives sample information, not medical advice, and is for adults.
-      </p>
+      <p class="fine">{site.smallPrint}</p>
     </footer>
 
     <script>
-      import '../lib/consultLinks';
+      import '../lib/carry';
     </script>
   </body>
 </html>
@@ -95,12 +98,15 @@ const { ribbon } = site;
     padding: 1rem var(--gutter);
   }
   .name { font: 400 1.3rem/1.15 var(--display); text-decoration: none; max-width: 9em; }
-  nav { display: flex; gap: 2.25rem; }
+  :global(.swapping [data-brand]), :global(.swapping [data-clinician]) { visibility: hidden; }
+  .name, .footer-name, .ribbon span { min-width: 0; overflow-wrap: anywhere; }
+  nav { display: flex; gap: 1.25rem; }
   nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--small); text-align: right; line-height: 1.25; }
-  nav .explore { display: none; }
+  nav .wide { display: none; }
   @media (min-width: 48rem) {
     .name { font-size: 1.5rem; max-width: none; }
-    nav .explore { display: inline-flex; }
+    nav { gap: 2.25rem; }
+    nav .wide { display: inline-flex; }
   }
 
   footer {

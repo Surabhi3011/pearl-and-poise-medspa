@@ -50,7 +50,7 @@ export const treatments: Treatment[] = [
     timeline: [
       { day: 0, title: 'Swelling starts', text: 'The area can feel firm and look fuller than it will later.' },
       { day: 1, title: 'Often the most swollen day', text: 'Many people plan a quiet day, especially after a lip visit.' },
-      { day: 3, title: 'Easing', text: 'Swelling is going down. Bruises may be changing colour.' },
+      { day: 3, title: 'Easing', text: 'Swelling is going down. Bruises may be changing color.' },
       { day: 7, title: 'Mostly settled', text: 'It feels softer and more like part of you.' },
       { day: 14, title: 'Review visit', text: 'Now the shape can be judged fairly.' },
     ],
@@ -86,8 +86,8 @@ export const treatments: Treatment[] = [
     visitMinutes: [45, 60],
     recovery: 'a day or so',
     timeline: [
-      { day: 0, title: 'Red and warm', text: 'Plan to go home afterwards and leave make-up off.' },
-      { day: 1, title: 'Still pink', text: 'Many people work from home or go in without make-up.' },
+      { day: 0, title: 'Red and warm', text: 'Plan to go home afterwards and leave makeup off.' },
+      { day: 1, title: 'Still pink', text: 'Many people work from home or go in without makeup.' },
       { day: 3, title: 'A little rough', text: 'Skin can feel dry, like fine sandpaper.' },
       { day: 7, title: 'Calm', text: 'The surface has usually settled.' },
       { day: 14, title: 'Too early to judge', text: 'Any change in texture is gradual and takes longer than two weeks.' },
@@ -99,7 +99,7 @@ export const treatments: Treatment[] = [
   {
     slug: 'light-therapy',
     name: 'Light therapy for uneven tone',
-    summary: 'Short pulses of light aimed at patches of extra colour.',
+    summary: 'Short pulses of light aimed at patches of extra color.',
     concerns: ['tone'],
     areas: ['forehead', 'cheeks', 'neck', 'skin'],
     visitMinutes: [20, 30],
@@ -131,7 +131,7 @@ export const treatments: Treatment[] = [
       { day: 14, title: 'A smoother stretch', text: 'New growth is still expected. That is why visits come in a series.' },
     ],
     fromPrice: 120,
-    notFor: 'Very fair or grey hair often responds less. Ask about other options.',
+    notFor: 'Very fair or gray hair often responds less. Ask about other options.',
     review: 'sample',
   },
   {
