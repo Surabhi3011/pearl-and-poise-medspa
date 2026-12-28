@@ -1,0 +1,124 @@
+---
+import '@fontsource/marcellus/latin-400.css';
+import '@fontsource-variable/albert-sans';
+import '../styles/global.css';
+import marcellus from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url';
+import { site } from '../data/site';
+import { withBase } from '../lib/withBase';
+
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+const { ribbon } = site;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#12332F" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={marcellus} as="font" type="font/woff2" crossorigin />
+    <title>{title ? `${title} | ${site.name}` : `${site.name} (sample site)`}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <a class="ribbon" href={`mailto:${ribbon.email}`}>
+      <span>{ribbon.text}</span>
+      <span class="ask">{ribbon.ask}</span>
+    </a>
+
+    <header>
+      <a class="name" href={withBase('/')}>{site.name}</a>
+      <nav aria-label="Main">
+        <a class="explore" href={withBase('/#guide')}>Explore by area</a>
+        <a href={withBase('/consultation/')} data-consult>Book a consultation</a>
+      </nav>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer>
+      <svg class="shell" viewBox="0 0 400 200" aria-hidden="true" fill="none" stroke="currentColor">
+        {[196, 166, 138, 112, 88, 66, 46, 28].map((r, i) => <circle cx={200 + i * 9} cy="200" r={r} />)}
+      </svg>
+      <p class="footer-name">{site.name}</p>
+      <address>
+        {site.address.map((line) => <span>{line}</span>)}
+        <span>{site.hoursText}</span>
+      </address>
+      <p class="contact"><span>{site.phone}</span><span>{site.email}</span></p>
+      <p class="fine">
+        This practice is fictional. The site gives sample information, not medical advice, and is for adults.
+      </p>
+    </footer>
+
+    <script>
+      import '../lib/consultLinks';
+    </script>
+  </body>
+</html>
+
+<style>
+  .ribbon {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    column-gap: 0.75rem;
+    min-height: var(--ribbon);
+    padding: 0.2rem 1rem;
+    background: var(--deep);
+    color: var(--white);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .ask { text-decoration: underline; text-underline-offset: 0.2em; }
+  .ribbon:focus-visible { outline-color: var(--white); outline-offset: -5px; }
+
+  header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem var(--gutter);
+  }
+  .name { font: 400 1.3rem/1.15 var(--display); text-decoration: none; max-width: 9em; }
+  nav { display: flex; gap: 2.25rem; }
+  nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--small); text-align: right; line-height: 1.25; }
+  nav .explore { display: none; }
+  @media (min-width: 48rem) {
+    .name { font-size: 1.5rem; max-width: none; }
+    nav .explore { display: inline-flex; }
+  }
+
+  footer {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: 2rem;
+    padding: 5rem var(--gutter) 7rem;
+    background: var(--deep);
+    color: var(--mist);
+  }
+  footer > :not(.shell) { position: relative; }
+  .shell { position: absolute; right: -4rem; bottom: 0; width: min(38rem, 90%); opacity: 0.16; }
+  .footer-name { font: 400 var(--h2) / 1.1 var(--display); }
+  address, .contact { display: grid; align-content: start; gap: 0.25rem; font-style: normal; }
+  .fine { max-width: 34rem; font-size: var(--small); }
+  @media (min-width: 48rem) {
+    footer { grid-template-columns: 2fr 1fr 1fr; padding-block: 7rem; }
+    .fine { grid-column: 1 / -1; }
+  }
+</style>

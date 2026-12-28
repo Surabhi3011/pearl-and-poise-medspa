@@ -1,0 +1,64 @@
+@import './tokens.css';
+
+/* Fallback metrics close to the web fonts, so the swap does not move the page. */
+@font-face { font-family: 'Marcellus fallback'; src: local('Georgia'); size-adjust: 97%; }
+@font-face { font-family: 'Albert fallback'; src: local('Arial'); size-adjust: 98%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--ribbon) + 1rem); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--deep);
+  font: 400 1.0625rem/1.6 var(--body);
+}
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: var(--h1); line-height: 1; letter-spacing: -0.02em; }
+h2 { font-size: var(--h2); letter-spacing: -0.01em; }
+h3 { font-size: var(--h3); }
+a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--plum);
+  border-radius: 2rem;
+  background: var(--plum);
+  color: var(--white);
+  font-weight: 550;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.button:hover { background: var(--deep); border-color: var(--deep); }
+
+.skip {
+  position: absolute;
+  z-index: 20;
+  left: 1rem;
+  top: -5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--white);
+}
+.skip:focus { top: 3.5rem; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .button { transition: background-color 150ms, border-color 150ms; }
+}
